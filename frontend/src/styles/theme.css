@@ -1,0 +1,230 @@
+:root {
+  --if-orange: #ff5722;
+  --if-orange-dark: #e64a19;
+  --if-orange-light: #fff3ee;
+  --if-charcoal: #1e2022;
+  --if-charcoal-soft: #2e3236;
+  --if-text: #25282b;
+  --if-muted: #6c757d;
+  --if-bg: #f8f9fb;
+  --if-white: #ffffff;
+  --if-border: #eaecef;
+  --if-shadow-sm: 0 4px 12px rgba(30, 32, 34, 0.05);
+  --if-shadow-md: 0 10px 30px rgba(30, 32, 34, 0.09);
+  --if-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--if-bg);
+  color: var(--if-text);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+}
+
+.btn-orange {
+  background-color: var(--if-orange);
+  border-color: var(--if-orange);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.btn-orange:hover,
+.btn-orange:focus {
+  background-color: var(--if-orange-dark);
+  border-color: var(--if-orange-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 87, 34, 0.25);
+}
+
+.btn-outline-orange {
+  border: 1.5px solid var(--if-orange);
+  color: var(--if-orange);
+  background: transparent;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-orange:hover {
+  background-color: var(--if-orange);
+  color: #ffffff;
+}
+
+.text-orange {
+  color: var(--if-orange) !important;
+}
+
+.bg-orange {
+  background-color: var(--if-orange) !important;
+}
+
+.bg-orange-soft {
+  background-color: var(--if-orange-light) !important;
+}
+
+.bg-charcoal {
+  background-color: var(--if-charcoal) !important;
+}
+
+.if-card {
+  background: var(--if-white);
+  border: 1px solid var(--if-border);
+  border-radius: var(--if-radius);
+  box-shadow: var(--if-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.if-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--if-shadow-md);
+}
+
+.if-hero {
+  background: linear-gradient(135deg, var(--if-charcoal) 0%, #2c221e 60%, #4e2415 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.if-food-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-top-left-radius: var(--if-radius);
+  border-top-right-radius: var(--if-radius);
+}
+
+.if-restaurant-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: var(--if-radius);
+  border-top-right-radius: var(--if-radius);
+}
+
+.if-badge-veg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.if-badge-veg.veg {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.if-badge-veg.non-veg {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* Dashboard Layout */
+.if-dashboard-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.if-sidebar {
+  width: 260px;
+  background: var(--if-charcoal);
+  color: #e5e7eb;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.if-sidebar .nav-link {
+  color: #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.18s ease;
+}
+
+.if-sidebar .nav-link:hover,
+.if-sidebar .nav-link.active {
+  background: var(--if-orange);
+  color: #ffffff;
+}
+
+.if-dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Order Tracker */
+.if-tracker-step {
+  position: relative;
+  text-align: center;
+  flex: 1;
+}
+
+.if-tracker-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background: #e5e7eb;
+  color: #6b7280;
+  position: relative;
+  z-index: 2;
+}
+
+.if-tracker-step.completed .if-tracker-dot,
+.if-tracker-step.current .if-tracker-dot {
+  background: var(--if-orange);
+  color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(255, 87, 34, 0.16);
+}
+
+/* Skeleton Loader */
+.if-skeleton {
+  background: linear-gradient(90deg, #eceff1 25%, #f5f7f8 50%, #eceff1 75%);
+  background-size: 200% 100%;
+  animation: if-shimmer 1.3s infinite;
+  border-radius: 10px;
+}
+
+@keyframes if-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .if-sidebar {
+    width: 100%;
+  }
+  .if-dashboard-wrapper {
+    flex-direction: column;
+  }
+}

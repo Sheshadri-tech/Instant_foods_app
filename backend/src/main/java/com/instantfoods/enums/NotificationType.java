@@ -1,0 +1,16 @@
+package com.instantfoods.enums;
+
+public enum NotificationType {
+    ORDER_PLACED,
+    ORDER_ACCEPTED,
+    ORDER_REJECTED,
+    PREPARING,
+    READY_FOR_PICKUP,
+    DELIVERY_ASSIGNED,
+    DELIVERY_PICKED_UP,
+    ORDER_DELIVERED,
+    PAYMENT_COMPLETED,
+    PAYMENT_FAILED,
+    ORDER_CANCELLED,
+    GENERAL
+}
